@@ -335,7 +335,7 @@ def run(now=None):
         if (p.get("link_mode") == "on_viral" and p.get("link_thread") and not st.get("link_posted_at")
                 and age <= window and st["views"] >= th and st.get("early_views", th) >= max(10, th // 10)):
             try:
-                target = (st.get("reply_ids") or [st["threads_id"]])[-1]
+                target = st["threads_id"]   # 본문에 직접 답글(마지막 답글 밑에 달면 한 단계 묻힘, 2026-12-01)
                 st["link_reply_id"] = reply(uid, p["link_thread"], target)
                 st["link_posted_at"] = iso(now)
                 log.append(f"링크 타래 #{pid} (조회 {st['views']})")
